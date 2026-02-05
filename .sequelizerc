@@ -1,0 +1,8 @@
+const { resolve } = require("path");
+
+module.exports = {
+  config: resolve("src", "data", "sequelize", "config.js"),
+  "seeders-path": resolve("src", "data", "sequelize", "seeders"),
+  "migrations-path": resolve("src", "data", "sequelize", "migrations"),
+  "models-path": resolve("src", "data", "sequelize", "models"),
+};

@@ -1,0 +1,133 @@
+{
+  "extends": ["@commitlint/config-conventional"],
+  "rules": {
+    "header-max-length": [2, "always", 100],
+    "subject-case": [2, "always", "sentence-case"],
+    "type-enum": [
+      2,
+      "always",
+      ["build", "chore", "ci", "docs", "feat", "fix", "perf", "refactor", "revert", "style", "test"]
+    ]
+  },
+  "prompt": {
+    "messages": {
+      "skip": ":skip",
+      "max": "upper %d chars",
+      "min": "at least %d chars",
+      "emptyWarning": "Puede ser vacío",
+      "upperLimitWarning": "Over limit",
+      "lowerLimitWarning": "Below limit"
+    },
+    "questions": {
+      "type": {
+        "description": "Selecciona el tipo de cambio que estás commiteando",
+        "enum": {
+          "build": {
+            "description": "Cambios que afectan el sistema de build o dependencias externas (ejemplos: gulp, broccoli, npm)",
+            "title": "Build",
+            "emoji": "🔧"
+          },
+          "chore": {
+            "description": "Otros cambios que no modifican archivos de código fuente o pruebas",
+            "title": "Chores",
+            "emoji": "🧹"
+          },
+          "ci": {
+            "description": "Cambios en archivos de configuración de CI y scripts (ejemplos: Travis, Circle, BrowserStack, SauceLabs)",
+            "title": "CI",
+            "emoji": "👷"
+          },
+          "docs": {
+            "description": "Cambios únicamente en la documentación",
+            "title": "Documentation",
+            "emoji": "📚"
+          },
+          "feat": {
+            "description": "Una nueva funcionalidad",
+            "title": "Features",
+            "emoji": "✨"
+          },
+          "fix": {
+            "description": "Arreglo de un bug",
+            "title": "Bug Fixes",
+            "emoji": "🐛"
+          },
+          "perf": {
+            "description": "Cambios en el código que mejoran el rendimiento",
+            "title": "Performance Improvements",
+            "emoji": "⚡️"
+          },
+          "refactor": {
+            "description": "Cambios en el código que no corrigen un bug ni añaden una funcionalidad",
+            "title": "Code Refactoring",
+            "emoji": "🔨"
+          },
+          "revert": {
+            "description": "Revertir un commit previo",
+            "title": "Reverts",
+            "emoji": "🔙"
+          },
+          "style": {
+            "description": "Cambios que no afectan el significado del código (espacios en blanco, formato, puntos y comas faltantes, etc)",
+            "title": "Styles",
+            "emoji": "💄"
+          },
+          "test": {
+            "description": "Añadir pruebas que faltan o corregir pruebas existentes",
+            "title": "Tests",
+            "emoji": "🧪"
+          }
+        }
+      },
+      "scope": {
+        "description": "¿Cuál es el alcance de este cambio (opcional)?"
+      },
+      "subject": {
+        "description": "Escribe una descripción breve e imperativa del cambio\n",
+        "upperLimitWarning": "La descripción supera el límite de 72 caracteres"
+      },
+      "body": {
+        "description": "Proporciona una descripción más detallada del cambio (opcional). Usa \"|\" para nueva línea"
+      },
+      "isBreaking": {
+        "description": "¿Hay algún cambio importante?",
+        "enum": {
+          "no": {
+            "description": "No",
+            "title": "No",
+            "emoji": "🟢"
+          },
+          "yes": {
+            "description": "Sí",
+            "title": "Sí",
+            "emoji": "🔴"
+          }
+        }
+      },
+      "breakingBody": {
+        "description": "Un commit BREAKING CHANGE requiere una descripción. Por favor, proporciona una descripción más detallada del cambio.\n"
+      },
+      "breaking": {
+        "description": "Describe el cambio importante"
+      },
+      "isIssueAffected": {
+        "description": "¿Este cambio afecta algún issue?",
+        "enum": {
+          "no": {
+            "description": "No",
+            "title": "No",
+            "emoji": "🟢"
+          },
+          "yes": {
+            "description": "Sí",
+            "title": "Sí",
+            "emoji": "🔴"
+          }
+        }
+      },
+      "issues": {
+        "description": "Agrega referencia a los issues afectados, por ejemplo: #31, #34 (opcional)"
+      }
+    }
+  }
+}
